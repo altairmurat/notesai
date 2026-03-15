@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="email"/>email
+    <input type="password" id="password"/>password
+    <button onclick="register()">Register</button>
+    <button onclick="login()">Login</button>
+    <script>
+        const API_URL = "http://localhost:8000";
+
+        async function register() {
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+
+
+            const response = await fetch(`${API_URL}/auth/register`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ email, password })
+            });
+            const data = await response.json();
+            console.log(data);
+        }
+        //when i tap login button, it says 422 error. how can i fix it?: 
+        async function login() {
+            const username = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+
+            const formData = new URLSearchParams();
+            formData.append("username", username);
+            formData.append("password", password);
+
+            const response = await fetch(`${API_URL}/auth/login-to-get-token`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: formData.toString()
+            });
+
+            const data = await response.json();
+            console.log(data);
+            //go to another page if response is successful and give token that was made
+            if (response.ok) {
+                localStorage.setItem("token", data.access_token);
+                window.location.href = `notes.html?token=${data.access_token}`;
+            }
+        }
+        //create notes.html file that gets token from url and displays it
+
+    </script>
+</body>
+</html>

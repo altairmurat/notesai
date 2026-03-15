@@ -1,0 +1,7 @@
+pip install "passlib[bcrypt]"
+pip install "python-jose[cryptography]"
+pip install python-multipart
+https://www.youtube.com/watch?v=0A_GCXBCNUQ
+fastapi
+uvicorn
+sqlalchemy

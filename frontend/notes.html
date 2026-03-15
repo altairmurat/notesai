@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Your Notes</h1>
+    <div id="notes"></div>
+    <script>
+        //get token from url
+        const urlParams = new URLSearchParams(window.location.search);
+        const token = urlParams.get('token');
+        const notesDiv = document.getElementById("notes");
+        
+        const API_URL = "http://localhost:8000";
+
+        async function fetchNotes() {
+            const response = await fetch(`${API_URL}/notes`, {
+                method: "GET",
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            });
+            const data = await response.json();
+            console.log(data);
+            //display titles of my notes in "notes"
+            data.Notes.forEach((note, index) => {
+                const noteElement = document.createElement("p");
+                noteElement.textContent = note;
+                noteElement.setAttribute("data-id", index + 1); //assuming note IDs start from 1
+                notesDiv.appendChild(noteElement);
+            });
+        }
+
+        //if user taps to the title of one of the notes, he directs to that note's page
+        notesDiv.addEventListener("click", (event) => {
+            if (event.target.tagName === "P") {
+                const noteId = event.target.getAttribute("data-id");
+                window.location.href = `note.html?token=${token}&note_id=${noteId}`;
+            }
+        });
+        //explain me what did you do: I added an event listener to the notes container so that when a user clicks on a note's content (which is displayed as a paragraph), it redirects them to the note's detail page with the note ID and token in the URL.
+
+        fetchNotes();
+    </script>
+</body>
+</html>

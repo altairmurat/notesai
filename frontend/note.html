@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Note Details</h1>
+    <div id="note-content"></div>
+    <script>
+        //get token and note_id from url
+        const urlParams = new URLSearchParams(window.location.search);
+        const token = urlParams.get('token');
+        const noteId = urlParams.get('note_id');
+        const noteContentDiv = document.getElementById("note-content");
+        
+        const API_URL = "http://localhost:8000";
+
+        async function fetchNote() {
+            const response = await fetch(`${API_URL}/note`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify({ id: parseInt(noteId) })
+            });
+            const data = await response.json();
+            console.log(data);
+            //display note content
+            noteContentDiv.textContent = data.content;
+        }
+
+        fetchNote();
+    </script>
+</body>
+</html>
